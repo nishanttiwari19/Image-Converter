@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter | Premium Tool</title>
+    <meta name="description" content="Convert images to JPG, PNG, WEBP, or GIF with our modern, easy-to-use tool.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Image Converter</h1>
+            <p>Upload your image and choose a format.</p>
+        </header>
+
+        <section class="converter-box">
+            <!-- Upload Area -->
+            <div class="upload-area" id="drop-zone">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drag & drop or <span id="browse-link" style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">browse</span></p>
+                <span>Supports JPG, PNG, WEBP, GIF</span>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+
+            <!-- Preview Area -->
+            <div class="preview-container" id="preview-container">
+                <img id="image-preview" src="#" alt="Preview">
+                <div class="file-info" id="file-info"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="select-wrapper">
+                    <select id="format-select">
+                        <option value="png">PNG</option>
+                        <option value="jpg">JPG</option>
+                        <option value="webp">WEBP</option>
+                        <option value="gif">GIF</option>
+                    </select>
+                </div>
+                <button id="convert-btn" class="convert-btn" disabled>
+                    <span id="btn-text">Convert & Optimize</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </div>
+
+            <!-- Optimization Section -->
+            <div class="optimization-container">
+                <div class="quality-label">
+                    <span>Quality (Size Reducer)</span>
+                    <span id="quality-value">80%</span>
+                </div>
+                <input type="range" id="quality-slider" min="1" max="100" value="80" class="slider">
+            </div>
+
+            <!-- Status -->
+            <div id="status-message"></div>
+
+            <!-- Result -->
+            <div class="result-container" id="result-container">
+                <p style="margin-bottom: 1rem; color: var(--text-muted);">Conversion Complete!</p>
+                <a href="#" id="download-link" class="download-link" download>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Result
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
